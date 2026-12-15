@@ -53,9 +53,8 @@ public class Project {
     @Column(name = "github_url")
     private String gitHubUrl;
 
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "project_members")
-    private List<Long> memberIds;
+    //removed memberIds
+
 
     @PrePersist
     protected void onCreate() {
@@ -113,13 +112,8 @@ public class Project {
         this.gitHubUrl = gitHubUrl;
     }
 
-    public List<Long> getMemberIds() {
-        return memberIds;
-    }
+    //removed memberIds corresponding getter and setter
 
-    public void setMemberIds(List<Long> memberIds) {
-        this.memberIds = memberIds;
-    }
 
     public Developer getProjectOwner() {
         return projectOwner;

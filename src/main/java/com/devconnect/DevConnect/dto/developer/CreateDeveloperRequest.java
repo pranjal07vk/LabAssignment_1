@@ -13,6 +13,14 @@ public class CreateDeveloperRequest {
     @Size(max=100, message = "Email must not exceed 100 characters")
     private String email;
 
+    @NotBlank(message = "Phone Number is required and must not be blank")
+    @Pattern(
+        regexp = "^\\+[1-9]\\d{0,2}-\\d{5,16}$",
+        message = "Phone Number must follow +<Country Code>-<Number>"
+    )
+    @Size(max=15, message = "Phone Number must not exceed 15 characters")
+    private String phoneNumber;
+
     @NotBlank(message = "Bio is required and must not be blank")
     @Size(max = 2000, message = "Bio must not exceed 2000 characters")
     private String bio;

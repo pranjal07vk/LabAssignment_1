@@ -146,10 +146,12 @@ public class Developer {
     }
 
     // Is this method safe?
+    // No, it assigns the list only when the supplied list is null. When a non-null list is supplied, nothing happens.
     public void setSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        }
+        //updated setSkills method
+        this.skills = (skills == null)
+            ? new ArrayList<>()
+            : new ArrayList<>(skills);
     }
 
     public void addSkill(Skill skill) {
@@ -159,10 +161,9 @@ public class Developer {
         this.skills.add(skill);
     }
 
+    //updated addSkills method
     public void addSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        } else {
+        if (skills != null) {
             this.skills.addAll(skills);
         }
     }
