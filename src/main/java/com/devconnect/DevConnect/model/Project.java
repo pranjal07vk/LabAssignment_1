@@ -34,7 +34,8 @@ public class Project {
     @OneToMany(
             mappedBy = "project",
             fetch = FetchType.LAZY,
-            cascade = CascadeType.ALL
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
     private List<ProjectMember> members = new ArrayList<>();
 
